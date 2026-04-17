@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "436780410695",
+    "project_id": "expo-e3829",
+    "storage_bucket": "expo-e3829.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:436780410695:android:020669f75f08c2fb96ce62",
+        "android_client_info": {
+          "package_name": "com.workerapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "436780410695-ce8jmk8v9ekdul14pvp2delpgnp9buap.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCF8ESGVA_XAFn4c4qbpdQxfNxt9AtEF2s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "436780410695-ce8jmk8v9ekdul14pvp2delpgnp9buap.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

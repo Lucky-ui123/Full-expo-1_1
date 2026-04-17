@@ -1,0 +1,59 @@
+{
+  "expo": {
+    "name": "Worker App",
+    "slug": "worker-app",
+    "version": "1.0.0",
+    "scheme": "worker-app",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "package": "com.workerapp",
+      "googleServicesFile": "./google-services.json"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-asset",
+      "expo-font",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "kotlinVersion": "1.9.24",
+            "extraMavenRepos": [],
+            "packagingOptions": {
+              "pickFirst": [
+                "**/libreactnativejni.so",
+                "**/libjscexecutor.so"
+              ]
+            }
+          }
+        }
+      ],
+      "expo-router",
+      "expo-web-browser"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "01355292-7b5c-4fe6-bfe5-11f2a2d3377b"
+      }
+    },
+    "owner": "lingeshchary"
+  }
+}

@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  /* -- Foundation Colors -- */
+  --color-primary-base: #FF4B4B;
+  --color-primary-dark: #E53935;
+  --color-primary-active: #C62828;
+  
+  --color-bg-main: #F6F7F9;
+  --color-bg-card: #FFFFFF;
+  
+  --color-border-main: #E8E8E8;
+  --color-border-divider: #F0F0F0;
+  --color-input-bg: #F3F3F3;
+  
+  /* -- Status Palette -- */
+  --color-status-success: #22C55E;
+  --color-status-warning: #F59E0B;
+  --color-status-error: #EF4444;
+  --color-status-info: #3B82F6;
+
+  /* -- Text Palette -- */
+  --color-text-primary: #1F1F1F;
+  --color-text-secondary: #6B6B6B;
+  --color-text-light: #9A9A9A;
+
+  /* -- Shadows -- */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  /* -- Fonts -- */
+  --font-heading: var(--font-heading), sans-serif;
+  --font-body: var(--font-body), sans-serif;
+  
+  /* -- Geometry -- */
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border-main);
+  }
+  
+  body {
+    @apply bg-bg-main text-text-primary min-h-full font-body selection:bg-primary-base/20 selection:text-primary-base;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading text-text-primary;
+  }
+}
+
+@layer components {
+  /* Clean standard UI components, mimicking the clean app design */
+  .app-card {
+    @apply bg-white border border-border-divider/50 shadow-sm rounded-xl overflow-hidden transition-shadow duration-300;
+  }
+  
+  .app-input {
+    @apply h-12 w-full bg-input-bg/50 border border-transparent px-4 rounded-xl text-sm transition-all outline-none focus:bg-white focus:border-border-divider focus:ring-2 focus:ring-primary-base/20;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .animate-in-up {
+    animation: fade-in-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

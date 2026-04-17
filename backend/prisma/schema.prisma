@@ -1,0 +1,185 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Auth Enums ────────────────────────────────────────────────
+enum Role {
+  WORKER
+  CUSTOMER
+}
+
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+// ─── OTP Model ─────────────────────────────────────────────────
+model OTP {
+  id        String   @id @default(uuid())
+  phone     String
+  otp       String
+  expiresAt DateTime
+  attempts  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([phone])
+}
+
+// ─── User Model ─────────────────────────────────────────────────
+model User {
+  id           String            @id @default(uuid())
+  phone        String            @unique
+  role         Role              @default(CUSTOMER)
+  name         String?
+  city         String?           // For Workers
+  skills       String[]          // For Workers
+  isAvailable  Boolean           @default(false) // For Workers
+  rating       Float             @default(0.0)   // For Workers
+  totalRatings Int               @default(0)     // For Workers
+  pushToken        String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt @default(now())
+  profileCompleted  Boolean           @default(false)
+  profileImage      String?
+  email             String?
+  venueName         String?
+  venueType         String?
+  availability      String[]          @default([])
+  travelDistance    String?
+  isVerified        Boolean           @default(false)
+  verificationStatus VerificationStatus @default(PENDING)
+  verificationReason String?
+  verifiedAt         DateTime?
+  jobAlertsEnabled  Boolean           @default(false)
+  
+  // Relations
+  jobs         Job[]             // As a Customer (Employer)
+  applications JobApplication[]  // As those who apply (Workers)
+  ratingsGiven Rating[]          @relation("RatingsGiven")
+  ratingsRecvd Rating[]          @relation("RatingsReceived")
+
+  @@index([role])
+}
+
+
+
+enum JobStatus {
+  OPEN
+  ASSIGNED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+model Job {
+  id            String           @id @default(uuid())
+  userId        String
+  user          User             @relation(fields: [userId], references: [id])
+  title         String
+  description   String?
+  requiredSkill String
+  status        JobStatus        @default(OPEN)
+  location      String
+  price         Float
+  maxWorkers    Int              @default(1)
+  currentWorkers Int             @default(0)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  applications  JobApplication[]
+  payment       Payment?
+  ratings       Rating[]
+  chats         Chat[]
+}
+
+model Chat {
+  id        String    @id @default(uuid())
+  jobId     String
+  job       Job       @relation(fields: [jobId], references: [id])
+  userId    String
+  workerId  String?   // Null for group chats
+  type      String    @default("INDIVIDUAL") // INDIVIDUAL, GROUP
+  name      String?   // Name for group chats
+  messages  Message[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([jobId])
+}
+
+enum MessageStatus {
+  SENT
+  DELIVERED
+  READ
+}
+
+model Message {
+  id        String        @id @default(uuid())
+  chatId    String
+  chat      Chat          @relation(fields: [chatId], references: [id])
+  senderId  String        // Can be userId or workerId
+  senderRole Role?        // Track if sent as CUSTOMER or WORKER
+  text      String
+  status    MessageStatus @default(SENT)
+  isDeleted Boolean       @default(false)
+  createdAt DateTime      @default(now())
+}
+
+model JobApplication {
+  id        String   @id @default(uuid())
+  jobId     String
+  job       Job      @relation(fields: [jobId], references: [id])
+  workerId  String
+  worker    User     @relation(fields: [workerId], references: [id])
+  status    String   @default("PENDING") // PENDING, ACCEPTED, REJECTED, STARTED, COMPLETED
+  startTime DateTime?
+  endTime   DateTime?
+  actualHours Float?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt @default(now())
+
+  @@unique([jobId, workerId])
+}
+
+model Rating {
+  id        String   @id @default(uuid())
+  jobId     String
+  job       Job      @relation(fields: [jobId], references: [id])
+  userId    String
+  user      User     @relation("RatingsGiven", fields: [userId], references: [id])
+  workerId  String
+  worker    User     @relation("RatingsReceived", fields: [workerId], references: [id])
+  score     Int
+  review    String?
+  createdAt DateTime @default(now())
+
+  @@unique([jobId, workerId])
+}
+
+model Payment {
+  id              String   @id @default(uuid())
+  jobId           String   @unique
+  job             Job      @relation(fields: [jobId], references: [id])
+  razorpayOrderId String   @unique
+  razorpayPaymentId String? @unique
+  amount          Float
+  status          String   @default("PENDING") // PENDING, COMPLETED, FAILED
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Notification {
+  id          String   @id @default(uuid())
+  recipientId String   // User or Worker ID
+  title       String
+  message     String
+  type        String   // e.g., 'JOB_APPLIED', 'HIRED', 'MESSAGE', 'STATUS_CHANGE'
+  relatedId   String?  // e.g., jobId or chatId
+  read        Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}

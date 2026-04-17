@@ -1,0 +1,16 @@
+node_modules
+.git
+android
+ios
+backend
+admin
+# Ignore other app folders when building
+customer-app/node_modules
+worker-app/node_modules
+# Ignore potential large temp files
+*.diff
+scratch/
+tmp/
+dist/
+build/
+.expo/
